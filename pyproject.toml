@@ -1,0 +1,82 @@
+[project]
+name = "ipkiss"
+version = "0.1.0"
+description = "Local IPKISS interview challenge validator"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.uv]
+no-build = true
+prerelease = "if-necessary"
+exclude-newer = "1 week"
+
+[tool.uv.pip]
+generate-hashes = true
+
+[tool.ruff]
+include = ["pyproject.toml", "src/**/*.py", "tests/**/*.py"]
+extend-include = ["*.ipynb"]
+line-length = 120
+indent-width = 4
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "CPY001", # https://docs.astral.sh/ruff/rules/missing-copyright-notice/
+    "D100", # https://docs.astral.sh/ruff/rules/undocumented-public-module/
+    "D101", # https://docs.astral.sh/ruff/rules/undocumented-public-class/
+    "D102", # https://docs.astral.sh/ruff/rules/undocumented-public-method/
+    "D103", # https://docs.astral.sh/ruff/rules/undocumented-public-method/
+    "D104", # https://docs.astral.sh/ruff/rules/undocumented-public-package/
+    "D105", # https://docs.astral.sh/ruff/rules/undocumented-magic-method/
+    "D106", # https://docs.astral.sh/ruff/rules/undocumented-public-nested-class/
+    "D107", # https://docs.astral.sh/ruff/rules/undocumented-public-init/
+    "D200", # https://docs.astral.sh/ruff/rules/unnecessary-multiline-docstring/
+    "D203", # https://docs.astral.sh/ruff/rules/incorrect-blank-line-before-class/
+    "D212", # https://docs.astral.sh/ruff/rules/multi-line-summary-first-line/
+    "D400", # https://docs.astral.sh/ruff/rules/missing-trailing-period/
+    "D415", # https://docs.astral.sh/ruff/rules/missing-terminal-punctuation/
+    "E501", # https://docs.astral.sh/ruff/rules/line-too-long/
+    "SIM108", # https://docs.astral.sh/ruff/rules/if-else-block-instead-of-if-exp/
+    "TC006", # https://docs.astral.sh/ruff/rules/runtime-cast-value/
+    "TD002", # https://docs.astral.sh/ruff/rules/missing-todo-author/
+    "TD003", # https://docs.astral.sh/ruff/rules/missing-todo-link/
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = []
+"tests/**/*" = [
+    "ANN401", # https://docs.astral.sh/ruff/rules/any-type/
+    "INP001", # https://docs.astral.sh/ruff/rules/implicit-namespace-package/
+    "PLR2004", # https://docs.astral.sh/ruff/rules/magic-value-comparison/
+    "S101", # https://docs.astral.sh/ruff/rules/assert/
+    "TC002", # https://docs.astral.sh/ruff/rules/typing-only-third-party-import/
+]
+"**/{docs,tools}/*" = []
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "double"
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 120
+
+[tool.ruff.lint.pylint]
+max-args = 10
+
+[tool.ruff.format]
+exclude = ["*.pyi", "*.ipynb"]
+quote-style = "double"
+docstring-code-format = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
